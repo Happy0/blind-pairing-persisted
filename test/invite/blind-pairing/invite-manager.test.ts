@@ -52,6 +52,7 @@ describe('Invite Manager - end to end', () => {
                     count: 1,
                     expiresMillisSinceEpoch: null,
                     additionalData: 'testAdditionalData',
+                    note: 'test',
                 }
             )
 
@@ -60,6 +61,12 @@ describe('Invite Manager - end to end', () => {
                 .getInvite(invite.inviteId)
 
             expect(dbEntry).toBeDefined()
+
+            if (dbEntry?.direction === 'outbound') {
+                expect(dbEntry.note).toStrictEqual('test')
+            } else {
+                fail('Expected outbound invite')
+            }
         })
 
         test(
@@ -90,6 +97,7 @@ describe('Invite Manager - end to end', () => {
                         count: 1,
                         expiresMillisSinceEpoch: null,
                         additionalData: 'testAdditionalData',
+                        note: null,
                     }
                 )
                 const dbEntry = await inviter.inviteManager
@@ -154,6 +162,7 @@ describe('Invite Manager - end to end', () => {
                     count: 1,
                     expiresMillisSinceEpoch: null,
                     additionalData: null,
+                    note: null,
                 }
             )
             const dbEntry = await inviter.inviteManager
@@ -218,6 +227,7 @@ describe('Invite Manager - end to end', () => {
                     count: 1,
                     expiresMillisSinceEpoch: null,
                     additionalData: undefined,
+                    note: null,
                 }
             )
             const dbEntry = await inviter.inviteManager
@@ -297,6 +307,7 @@ describe('Invite Manager - end to end', () => {
                     count: 1,
                     additionalData: null,
                     expiresMillisSinceEpoch: null,
+                    note: null,
                 }
             )
 
@@ -387,6 +398,7 @@ describe('Invite Manager - end to end', () => {
                     count: 1,
                     expiresMillisSinceEpoch: null,
                     additionalData: 'testaroonie',
+                    note: null,
                 }
             )
 
@@ -477,6 +489,7 @@ describe('Invite Manager - end to end', () => {
                         count: 1,
                         additionalData: null,
                         expiresMillisSinceEpoch: null,
+                        note: null,
                     }
                 )
 

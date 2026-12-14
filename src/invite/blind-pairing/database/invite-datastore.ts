@@ -348,12 +348,11 @@ export class BTreeInviteDatabase<
     }
 }
 
-export class SimpleBTreeInviteDatabase extends BTreeInviteDatabase<Uint8Array, null> {
-
-    constructor(
-        privateHyperbee: Hyperbee,
-        purpose: string
-    ) {
+export class SimpleBTreeInviteDatabase extends BTreeInviteDatabase<
+    Uint8Array,
+    null
+> {
+    constructor(privateHyperbee: Hyperbee, purpose: string) {
         super(privateHyperbee, purpose, fixed32, nullCodec)
     }
 }

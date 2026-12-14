@@ -33,6 +33,7 @@ export interface IInviteManager<InboundPayload, OutboundPayload> {
             expiresMillisSinceEpoch: number | null
             additionalData: OutboundPayload
             additionalNodes?: Array<AddressInput>
+            note: string | null
         }
     ): Promise<Invite>
 
@@ -148,6 +149,7 @@ export class InviteManager<InboundAdditionalData, OutboundAdditionalData>
             expiresMillisSinceEpoch: number | null
             additionalData: OutboundAdditionalData
             additionalNodes?: Array<AddressInput>
+            note: string | null
         }
     ): Promise<InternalOutboundInvite<OutboundAdditionalData>> {
         const encodedAdditionalData = encode(
@@ -191,6 +193,7 @@ export class InviteManager<InboundAdditionalData, OutboundAdditionalData>
             publicKey: invite.publicKey,
             purpose: this.purpose,
             remaining: opts.count,
+            note: opts.note,
         }
 
         const discoveryKeyHex = b4a.toString(invite.discoveryKey, 'hex')

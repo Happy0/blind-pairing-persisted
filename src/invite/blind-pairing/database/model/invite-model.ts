@@ -30,6 +30,7 @@ export type InternalOutboundInvite<Payload> = {
     remaining: number | null
     expiresMillisSinceEpoch: number | null
     additionalData: OutboundAdditionalData<Payload>
+    note: string | null
 }
 
 export type InternalInboundInvite<Payload> = {
@@ -46,6 +47,7 @@ export type InternalInboundInvite<Payload> = {
 const HAS_EXPIRES = 1
 const HAS_COUNT = 2
 const HAS_REMAINING = 4
+const HAS_NOTE = 8
 
 const STATUSES = ['pending', 'complete', 'failed'] as const
 
@@ -222,6 +224,7 @@ export function createOutboundInviteCodec<Payload>(
                     state,
                     payloadCodec
                 ),
+                note: flags & HAS_NOTE ? string.decode(state) : null,
             }
         },
         encode: (
@@ -244,6 +247,7 @@ export function createOutboundInviteCodec<Payload>(
             payloadCodec.encode(state, value.additionalData.data)
             if (value.additionalData.signature)
                 fixed64.encode(state, value.additionalData.signature)
+            if (value.note) string.encode(state, value.note)
         },
         preencode: (
             state: State,
@@ -265,6 +269,7 @@ export function createOutboundInviteCodec<Payload>(
             payloadCodec.preencode(state, value.additionalData.data)
             if (value.additionalData.signature)
                 fixed64.preencode(state, value.additionalData.signature)
+            if (value.note) string.preencode(state, value.note)
         },
     }
 }
@@ -297,6 +302,7 @@ function outboundFlags(value: InternalOutboundInvite<unknown>): number {
     return (
         (value.expiresMillisSinceEpoch !== null ? HAS_EXPIRES : 0) |
         (value.count !== null ? HAS_COUNT : 0) |
-        (value.remaining !== null ? HAS_REMAINING : 0)
+        (value.remaining !== null ? HAS_REMAINING : 0) |
+        (value.note !== null ? HAS_NOTE : 0)
     )
 }
