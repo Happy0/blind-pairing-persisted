@@ -383,6 +383,6 @@ function isNotExpired(
 function getInviteRange(direction: 'outbound' | 'inbound') {
     return {
         gt: `/invites/${direction}/createdAt`,
-        lt: `/invites/${direction}/createdAt0`,
+        lt: `/invites/${direction}/createdAt/\uffff`,
     }
 }
