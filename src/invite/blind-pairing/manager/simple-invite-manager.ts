@@ -2,7 +2,7 @@ import type Hyperbee from 'hyperbee'
 import { InviteManager } from './invite-manager.js'
 import type { SharedBlindPairing } from './shared-blind-pairing.js'
 import { nullCodec } from '../database/model/codecs.js'
-import { fixed32 } from 'compact-encoding/index.js'
+import { fixed32 } from '@holepunch/compact-encoding'
 import type { IInviteDatabase } from '../database/invite-datastore.js'
 
 /**

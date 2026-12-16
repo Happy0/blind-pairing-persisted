@@ -5,9 +5,8 @@ import {
     string,
     buffer,
     fixed32,
-    fixed8,
     fixed64,
-} from 'compact-encoding/index.js'
+} from '@holepunch/compact-encoding'
 
 export type InviteId = string
 

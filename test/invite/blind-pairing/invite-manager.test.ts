@@ -5,7 +5,7 @@ import {
     createInviteManagers as createTestInviteManagers,
     getTestnetHyperswarm as getTestnetBootstrap,
 } from '../../utils.js'
-import { fixed32, string } from 'compact-encoding/index.js'
+import { fixed32, utf8 } from '@holepunch/compact-encoding';
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import Corestore from 'corestore'
@@ -33,8 +33,8 @@ describe('Invite Manager - end to end', () => {
                 dhtBootstrap,
                 testCorestore,
                 'test',
-                string,
-                string,
+                utf8,
+                utf8,
                 randomBytes(10).toString('hex')
             )
 
@@ -79,8 +79,8 @@ describe('Invite Manager - end to end', () => {
                     dhtBootstrap,
                     testCorestore,
                     'test',
-                    string,
-                    string
+                    utf8,
+                    utf8
                 )
 
                 const inviterCorestore = await testCorestore
@@ -144,7 +144,7 @@ describe('Invite Manager - end to end', () => {
                 dhtBootstrap,
                 testCorestore,
                 'test',
-                string,
+                utf8,
                 nullCodec
             )
 
@@ -209,7 +209,7 @@ describe('Invite Manager - end to end', () => {
                 dhtBootstrap,
                 testCorestore,
                 'test',
-                string,
+                utf8,
                 undefinedCodec
             )
 
@@ -285,7 +285,7 @@ describe('Invite Manager - end to end', () => {
                 dhtBootstrap,
                 testCorestore,
                 'test',
-                string,
+                utf8,
                 nullCodec,
                 databaseCorestoreName
             )
@@ -294,7 +294,7 @@ describe('Invite Manager - end to end', () => {
                 dhtBootstrap,
                 testCorestore,
                 'test',
-                string,
+                utf8,
                 nullCodec,
                 randomBytes(10).toString('hex')
             )
@@ -321,7 +321,7 @@ describe('Invite Manager - end to end', () => {
                 dhtBootstrap,
                 testCorestore,
                 'test',
-                string,
+                utf8,
                 nullCodec,
                 databaseCorestoreName
             )
@@ -374,7 +374,7 @@ describe('Invite Manager - end to end', () => {
             const { inviter, invitee } = await createTestInviteManagers<
                 Uint8Array,
                 string
-            >(dhtBootstrap, testCorestore, 'test', fixed32, string)
+            >(dhtBootstrap, testCorestore, 'test', fixed32, utf8)
 
             const inviterCorestore = await testCorestore
                 .namespace(randomBytes(10).toString('hex'))
@@ -474,7 +474,7 @@ describe('Invite Manager - end to end', () => {
                     dhtBootstrap,
                     testCorestore,
                     'test',
-                    string,
+                    utf8,
                     nullCodec,
                     randomBytes(10).toString('hex')
                 )
@@ -503,7 +503,7 @@ describe('Invite Manager - end to end', () => {
                 const inviteeInviteDb = new BTreeInviteDatabase<string, null>(
                     inviteeDbBee,
                     outboundInvite.purpose,
-                    string,
+                    utf8,
                     nullCodec
                 )
 
@@ -527,7 +527,7 @@ describe('Invite Manager - end to end', () => {
                     dhtBootstrap,
                     testCorestore,
                     'test',
-                    string,
+                    utf8,
                     nullCodec,
                     inviteeDatabaseCorestoreName
                 )

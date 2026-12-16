@@ -5,7 +5,7 @@ import type { IInviteDatabase } from '../database/invite-datastore.js'
 import ReadyResource from 'ready-resource'
 import type { InternalInboundInvite } from '../database/model/invite-model.js'
 import b4a from 'b4a'
-import { decode, encode, type Codec } from 'compact-encoding'
+import { decode, encode, type Encoder } from '@holepunch/compact-encoding'
 import { SequentialRunner } from '../utils/sequential-runner.js'
 import { EventEmitter } from 'tseep'
 
@@ -16,8 +16,8 @@ export type InboundInviteHandlerOpts<InboundPayload, OutboundPayload> = {
     eventEmitter: EventEmitter<
         InviteUpdateEvent<InboundPayload, OutboundPayload>
     >
-    inboundCodec: Codec<InboundPayload>
-    outboundCodec: Codec<OutboundPayload>
+    inboundCodec: Encoder<InboundPayload>
+    outboundCodec: Encoder<OutboundPayload>
 }
 
 export type OutboundInviteHandlerOpts<InboundPayload, OutboundPayload> = {
@@ -28,8 +28,8 @@ export type OutboundInviteHandlerOpts<InboundPayload, OutboundPayload> = {
     eventEmitter: EventEmitter<
         InviteUpdateEvent<InboundPayload, OutboundPayload>
     >
-    inboundCodec: Codec<InboundPayload>
-    outboundCodec: Codec<OutboundPayload>
+    inboundCodec: Encoder<InboundPayload>
+    outboundCodec: Encoder<OutboundPayload>
 }
 
 type OutboundHandlerEntry = {

@@ -1,6 +1,6 @@
 {
     "name": "@happy0/blind-pairing-persisted",
-    "version": "0.0.4-beta",
+    "version": "0.0.5-beta",
     "description": "",
     "homepage": "https://github.com/happy0/blind-pairing-persisted#readme",
     "bugs": {
@@ -24,6 +24,7 @@
         "build": "tsc"
     },
     "dependencies": {
+        "@holepunch/compact-encoding": "npm:compact-encoding@^3.7.1",
         "async-mutex": "^0.5.0",
         "b4a": "^1.9.0",
         "blind-pairing": "^2.3.1",
@@ -37,10 +38,10 @@
     "devDependencies": {
         "@types/node": "^26.5.1",
         "eslint": "^10.10.0",
-        "holepunch-types": "^0.2.1",
+        "holepunch-types": "^0.2.3",
         "prettier": "^3.9.9",
         "ts-node": "^10.9.2",
         "typescript": "^7.0.2",
-        "vitest": "^5.0.1"
+        "vitest": "^5.1.2"
     }
 }

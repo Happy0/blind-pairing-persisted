@@ -9,8 +9,7 @@ import {
     type InternalInboundInvite,
 } from '../database/model/invite-model.js'
 import BlindPairing from 'blind-pairing'
-import { type AddressInput } from 'compact-encoding/index.js'
-import { encode, type Codec } from 'compact-encoding'
+import { encode, type Encoder } from '@holepunch/compact-encoding'
 import b4a from 'b4a'
 import type { SharedBlindPairing } from './shared-blind-pairing.js'
 import { SequentialRunner } from '../utils/sequential-runner.js'
@@ -32,7 +31,6 @@ export interface IInviteManager<InboundPayload, OutboundPayload> {
             count: number
             expiresMillisSinceEpoch: number | null
             additionalData: OutboundPayload
-            additionalNodes?: Array<AddressInput>
             note: string | null
         }
     ): Promise<Invite>
@@ -59,8 +57,8 @@ export class InviteManager<InboundAdditionalData, OutboundAdditionalData>
     >
     private sharedBlindPeering: SharedBlindPairing
 
-    private inboundInviteCodec: Codec<InboundAdditionalData>
-    private outboundInviteCodec: Codec<OutboundAdditionalData>
+    private inboundInviteCodec: Encoder<InboundAdditionalData>
+    private outboundInviteCodec: Encoder<OutboundAdditionalData>
 
     private sequentialRunner: SequentialRunner = new SequentialRunner()
 
@@ -85,8 +83,8 @@ export class InviteManager<InboundAdditionalData, OutboundAdditionalData>
             InboundAdditionalData,
             OutboundAdditionalData
         >,
-        inboundCodec: Codec<InboundAdditionalData>,
-        outboundCodec: Codec<OutboundAdditionalData>
+        inboundCodec: Encoder<InboundAdditionalData>,
+        outboundCodec: Encoder<OutboundAdditionalData>
     ) {
         super()
         this.purpose = purpose
@@ -148,7 +146,6 @@ export class InviteManager<InboundAdditionalData, OutboundAdditionalData>
             count: number
             expiresMillisSinceEpoch: number | null
             additionalData: OutboundAdditionalData
-            additionalNodes?: Array<AddressInput>
             note: string | null
         }
     ): Promise<InternalOutboundInvite<OutboundAdditionalData>> {
@@ -159,7 +156,6 @@ export class InviteManager<InboundAdditionalData, OutboundAdditionalData>
 
         const inviteOpts: any = {
             data: encodedAdditionalData,
-            additionalNodes: opts.additionalNodes,
         }
         if (opts.expiresMillisSinceEpoch)
             inviteOpts.expires = opts.expiresMillisSinceEpoch

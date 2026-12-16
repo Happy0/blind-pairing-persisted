@@ -1,5 +1,4 @@
-import { fixed32, type Codec } from 'compact-encoding'
-import { encode, decode, string } from 'compact-encoding/index.js'
+import { encode, decode, string, fixed32, type Encoder } from '@holepunch/compact-encoding'
 import {
     type InternalOutboundInvite,
     type InternalInboundInvite,
@@ -69,10 +68,10 @@ export class BTreeInviteDatabase<
     InboundPayload,
     OutboundPayload,
 > implements IInviteDatabase<InboundPayload, OutboundPayload> {
-    private inboundInviteCodec: Codec<InternalInboundInvite<InboundPayload>>
-    private outboundInviteCodec: Codec<InternalOutboundInvite<OutboundPayload>>
+    private inboundInviteCodec: Encoder<InternalInboundInvite<InboundPayload>>
+    private outboundInviteCodec: Encoder<InternalOutboundInvite<OutboundPayload>>
 
-    private inviteCodec: Codec<
+    private inviteCodec: Encoder<
         | InternalInboundInvite<InboundPayload>
         | InternalOutboundInvite<OutboundPayload>
     >
@@ -87,8 +86,8 @@ export class BTreeInviteDatabase<
     constructor(
         privateHyperbee: Hyperbee,
         purpose: string,
-        inboundCodec: Codec<InboundPayload>,
-        outboundCodec: Codec<OutboundPayload>
+        inboundCodec: Encoder<InboundPayload>,
+        outboundCodec: Encoder<OutboundPayload>
     ) {
         this.inboundInviteCodec = createInboundInviteCodec(inboundCodec)
         this.outboundInviteCodec = createOutboundInviteCodec(outboundCodec)

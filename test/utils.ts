@@ -1,7 +1,7 @@
 import Hyperswarm, { type BootstrapNode } from 'hyperswarm'
 import { InviteManager } from '../src/invite/blind-pairing/manager/invite-manager.js'
 import { SharedBlindPairing } from '../src/invite/blind-pairing/manager/shared-blind-pairing.js'
-import type { Codec } from 'compact-encoding'
+import type { Encoder } from '@holepunch/compact-encoding'
 import Corestore from 'corestore'
 import Hyperbee from 'hyperbee'
 import { randomBytes } from 'node:crypto'
@@ -20,8 +20,8 @@ export async function createTestDependencies<Inbound, Outbound>(
     bootstrap: Array<BootstrapNode>,
     corestore: Corestore,
     purpose: string,
-    inboundCodec: Codec<Inbound>,
-    outboundCodec: Codec<Outbound>,
+    inboundCodec: Encoder<Inbound>,
+    outboundCodec: Encoder<Outbound>,
     inviteDbHypercoreName: string
 ): Promise<{
     inviteManager: InviteManager<Inbound, Outbound>
@@ -74,8 +74,8 @@ export async function createInviteManagers<Inbound, Outbound>(
     bootstrap: Array<BootstrapNode>,
     corestore: Corestore,
     purpose: string,
-    inboundCodec: Codec<Inbound>,
-    outboundCodec: Codec<Outbound>
+    inboundCodec: Encoder<Inbound>,
+    outboundCodec: Encoder<Outbound>
 ) {
     const inbound = await createTestDependencies(
         bootstrap,
